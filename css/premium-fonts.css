@@ -1,0 +1,133 @@
+/* ===================================
+   PREMIUM FONTS - STYRENE A & TIEMPOS TEXT
+   Font Face Declarations for Self-Hosting
+   =================================== */
+
+/* STYRENE A - Sans-serif for Headlines */
+@font-face {
+  font-family: 'Styrene A';
+  src: url('../fonts/StyreneA-Regular.woff2') format('woff2'),
+       url('../fonts/StyreneA-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Styrene A';
+  src: url('../fonts/StyreneA-Medium.woff2') format('woff2'),
+       url('../fonts/StyreneA-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Styrene A';
+  src: url('../fonts/StyreneA-Semibold.woff2') format('woff2'),
+       url('../fonts/StyreneA-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Styrene A';
+  src: url('../fonts/StyreneA-Bold.woff2') format('woff2'),
+       url('../fonts/StyreneA-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Styrene A';
+  src: url('../fonts/StyreneA-Black.woff2') format('woff2'),
+       url('../fonts/StyreneA-Black.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* TIEMPOS TEXT - Serif for Body Text */
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('../fonts/TiemposText-Regular.woff2') format('woff2'),
+       url('../fonts/TiemposText-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('../fonts/TiemposText-RegularItalic.woff2') format('woff2'),
+       url('../fonts/TiemposText-RegularItalic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('../fonts/TiemposText-Medium.woff2') format('woff2'),
+       url('../fonts/TiemposText-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('../fonts/TiemposText-MediumItalic.woff2') format('woff2'),
+       url('../fonts/TiemposText-MediumItalic.woff') format('woff');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('../fonts/TiemposText-Semibold.woff2') format('woff2'),
+       url('../fonts/TiemposText-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('../fonts/TiemposText-SemiboldItalic.woff2') format('woff2'),
+       url('../fonts/TiemposText-SemiboldItalic.woff') format('woff');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('../fonts/TiemposText-Bold.woff2') format('woff2'),
+       url('../fonts/TiemposText-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* FONT LOADING OPTIMIZATION */
+.font-loading {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.fonts-loaded .font-loading {
+  opacity: 1;
+}
+
+/* PROGRESSIVE ENHANCEMENT */
+.no-js body {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.no-js h1, .no-js h2, .no-js h3, .no-js h4, .no-js h5, .no-js h6 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Accordion Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .accordion-item { 
+            border: 1px solid #ccc; 
+            margin: 10px 0; 
+            border-radius: 5px;
+        }
+        .accordion-header { 
+            padding: 15px; 
+            cursor: pointer; 
+            background: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-header:hover { 
+            background: #e0e0e0; 
+        }
+        .accordion-item.active .accordion-header {
+            background: #007bff;
+            color: white;
+        }
+        .accordion-content { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.3s ease; 
+        }
+        .accordion-item.active .accordion-content { 
+            max-height: 500px; 
+        }
+        .accordion-text { 
+            padding: 15px; 
+        }
+        .accordion-arrow {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <h1>Minimal Accordion Test</h1>
+    
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <span>Click me to expand</span>
+            <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-content">
+            <div class="accordion-text">
+                <p>This content should expand and collapse when you click the header above.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <span>Another accordion item</span>
+            <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-content">
+            <div class="accordion-text">
+                <p>This is another accordion item. Only one should be open at a time.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('=== MINIMAL ACCORDION TEST ===');
+        
+        // Simple standalone accordion implementation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM ready - setting up minimal accordion');
+            
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            console.log('Found items:', accordionItems.length);
+            
+            // Open first item by default
+            if (accordionItems.length > 0) {
+                accordionItems[0].classList.add('active');
+            }
+            
+            accordionItems.forEach((item, index) => {
+                const header = item.querySelector('.accordion-header');
+                
+                if (header) {
+                    header.addEventListener('click', function() {
+                        console.log('Clicked item:', index);
+                        
+                        const isActive = item.classList.contains('active');
+                        
+                        // Close all items
+                        accordionItems.forEach(otherItem => {
+                            otherItem.classList.remove('active');
+                        });
+                        
+                        // Open this item if it wasn't active
+                        if (!isActive) {
+                            item.classList.add('active');
+                        }
+                    });
+                    
+                    console.log('Added click listener to item:', index);
+                }
+            });
+            
+            console.log('Minimal accordion setup complete');
+        });
+    </script>
+</body>
+</html>

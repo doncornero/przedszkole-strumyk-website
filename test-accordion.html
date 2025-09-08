@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion Debug Test</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body style="padding: 50px;">
+    <h1>Accordion Debug Test</h1>
+    <p>Open browser console to see debug messages</p>
+    
+    <!-- Copy exact accordion structure from main page -->
+    <section class="benefits-accordion">
+        <div class="container">
+            <div class="accordion-container">
+                <div class="accordion-item" data-accordion="1">
+                    <div class="accordion-header">
+                        <h3 class="accordion-title">Test Item 1</h3>
+                        <div class="accordion-icon">
+                            <svg class="accordion-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-text">
+                            <p>This is test content 1. If you see this expand/collapse, the accordion is working!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" data-accordion="2">
+                    <div class="accordion-header">
+                        <h3 class="accordion-title">Test Item 2</h3>
+                        <div class="accordion-icon">
+                            <svg class="accordion-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-text">
+                            <p>This is test content 2. Check the browser console for debug messages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Load JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Test page specific logging
+        console.log('=== ACCORDION TEST PAGE LOADED ===');
+        
+        // Add click test for debugging
+        setTimeout(() => {
+            console.log('=== POST-LOAD TEST ===');
+            const headers = document.querySelectorAll('.accordion-header');
+            console.log('Headers found after page load:', headers.length);
+            
+            headers.forEach((header, i) => {
+                console.log(`Header ${i}:`, header);
+                console.log(`Header ${i} has click listener:`, header.onclick !== null);
+            });
+        }, 2000);
+    </script>
+</body>
+</html>

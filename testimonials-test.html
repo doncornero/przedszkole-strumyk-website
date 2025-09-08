@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials Carousel Test - Przedszkole Strumyk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-primary);
+            padding: 2rem;
+            margin: 0;
+        }
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .test-header h1 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        .test-header p {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+        }
+        .test-controls {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .test-btn {
+            background: var(--brand-blue);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .test-btn:hover {
+            background: var(--brand-blue-dark);
+        }
+        .test-status {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .status-item {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        .status-success { background: #d4edda; color: #155724; }
+        .status-info { background: #cce7ff; color: #004085; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🎠 Testimonials Carousel Test</h1>
+            <p>Testing the auto-sliding testimonials with real Google Reviews</p>
+        </div>
+        
+        <div class="test-controls">
+            <button class="test-btn" onclick="testCarousel.pause()">⏸️ Pause Auto-Scroll</button>
+            <button class="test-btn" onclick="testCarousel.resume()">▶️ Resume Auto-Scroll</button>
+            <button class="test-btn" onclick="testCarousel.next()">➡️ Next Slide</button>
+            <button class="test-btn" onclick="testCarousel.prev()">⬅️ Previous Slide</button>
+        </div>
+        
+        <div class="test-status" id="test-status">
+            <div class="status-item status-info">🔄 Loading carousel...</div>
+        </div>
+
+        <!-- Testimonials Section (copy from main site) -->
+        <section class="why-us">
+            <div class="container">
+                <div class="testimonials">
+                    <h3>Co Mówią Rodzice - Prawdziwe Opinie Google</h3>
+                    <div class="testimonials-carousel">
+                        <div class="testimonials-container">
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-content">
+                                        <p>"Was great time for our child visiting this kindergarten! Can highly recommend!"</p>
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-info">
+                                            <h4>Anton Kherson</h4>
+                                            <p>Google Reviews</p>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">
+                                        ⭐⭐⭐⭐⭐
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-content">
+                                        <p>"Polecam żłobek i przedszkole strumyk. Panie są przemili i opiekuńczy. Dużo różnych ciekawych zajęć i aktywności."</p>
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-info">
+                                            <h4>Christine Stankova</h4>
+                                            <p>Google Reviews</p>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">
+                                        ⭐⭐⭐⭐⭐
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-content">
+                                        <p>"Najlepszego przedszkole ❤️Dyrekcja bardzo zaangażowana aby nasze pociechy czuły się jak w domu"</p>
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-info">
+                                            <h4>Halina Imbirowicz</h4>
+                                            <p>Google Reviews</p>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">
+                                        ⭐⭐⭐⭐⭐
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation dots -->
+                        <div class="testimonial-dots">
+                            <div class="dot active" data-slide="0"></div>
+                            <div class="dot" data-slide="1"></div>
+                            <div class="dot" data-slide="2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div style="margin-top: 3rem; text-align: center; color: var(--text-medium);">
+            <p>🎯 Test Instructions:</p>
+            <ul style="text-align: left; max-width: 500px; margin: 1rem auto;">
+                <li>✅ Auto-scroll should start after 2 seconds</li>
+                <li>✅ Each slide shows for 4 seconds</li>
+                <li>✅ Hover to pause, leave to resume</li>
+                <li>✅ Click dots to navigate manually</li>
+                <li>✅ Swipe on mobile devices</li>
+                <li>✅ Use arrow keys when focused</li>
+                <li>✅ Smooth transitions with pulse animation</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/final-accordion.js"></script>
+    
+    <script>
+        // Test controller object
+        window.testCarousel = {
+            pause: function() {
+                document.querySelector('.testimonials-carousel').dispatchEvent(new Event('mouseenter'));
+                updateStatus('⏸️ Auto-scroll paused manually');
+            },
+            resume: function() {
+                document.querySelector('.testimonials-carousel').dispatchEvent(new Event('mouseleave'));
+                updateStatus('▶️ Auto-scroll resumed manually');
+            },
+            next: function() {
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+                updateStatus('➡️ Moved to next slide manually');
+            },
+            prev: function() {
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+                updateStatus('⬅️ Moved to previous slide manually');
+            }
+        };
+        
+        function updateStatus(message) {
+            const statusDiv = document.getElementById('test-status');
+            const timestamp = new Date().toLocaleTimeString();
+            statusDiv.innerHTML = `<div class="status-item status-success">${timestamp}: ${message}</div>` + statusDiv.innerHTML;
+            
+            // Keep only last 5 status messages
+            const items = statusDiv.querySelectorAll('.status-item');
+            if (items.length > 5) {
+                for (let i = 5; i < items.length; i++) {
+                    items[i].remove();
+                }
+            }
+        }
+        
+        // Monitor carousel initialization
+        setTimeout(() => {
+            updateStatus('✅ Carousel should be initialized and auto-scrolling');
+        }, 3000);
+    </script>
+</body>
+</html>

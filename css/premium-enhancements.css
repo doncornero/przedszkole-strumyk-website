@@ -1,0 +1,722 @@
+/* ===================================
+   PREMIUM DESIGN ENHANCEMENTS
+   Inspired by Grafit Agency's sophisticated approach
+   Adapted for Preschool Strumyk's warm, trustworthy feel
+   =================================== */
+
+/* ===== ENHANCED DESIGN SYSTEM ===== */
+:root {
+  /* Enhanced Colors - Sophistication meets warmth */
+  --bg-gradient-primary: linear-gradient(135deg, #F0EEE6 0%, #FAF8F4 100%);
+  --bg-gradient-section: linear-gradient(180deg, #FAFAF8 0%, #F8F6F0 100%);
+  --bg-gradient-hero: linear-gradient(135deg, rgba(240, 238, 230, 0.95) 0%, rgba(250, 248, 244, 0.98) 100%);
+  
+  /* Sophisticated Blue Gradients */
+  --accent-gradient-blue: linear-gradient(135deg, #3482C1 0%, #5BA4C7 100%);
+  --accent-gradient-orange: linear-gradient(135deg, #D97757 0%, #E67E22 100%);
+  --accent-gradient-primary: linear-gradient(135deg, #D97757 0%, #D97757 100%);
+  
+  /* Premium Shadows - Multi-layered depth */
+  --shadow-premium: 
+    0 2px 8px rgba(52, 130, 193, 0.06),
+    0 8px 24px rgba(52, 130, 193, 0.04),
+    0 16px 48px rgba(52, 130, 193, 0.02);
+  
+  --shadow-premium-hover: 
+    0 4px 16px rgba(52, 130, 193, 0.08),
+    0 12px 32px rgba(52, 130, 193, 0.06),
+    0 24px 64px rgba(52, 130, 193, 0.04);
+  
+  --shadow-premium-orange: 
+    0 2px 8px rgba(217, 119, 87, 0.08),
+    0 8px 24px rgba(217, 119, 87, 0.06),
+    0 16px 48px rgba(217, 119, 87, 0.04);
+  
+  --shadow-premium-orange-hover: 
+    0 4px 16px rgba(217, 119, 87, 0.12),
+    0 12px 32px rgba(217, 119, 87, 0.08),
+    0 24px 64px rgba(217, 119, 87, 0.06);
+  
+  --shadow-card-premium: 
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 16px 24px rgba(0, 0, 0, 0.02);
+  
+  /* Refined Border Radius */
+  --radius-soft: 12px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+  --radius-xl: 32px;
+  
+  /* Enhanced Typography Scale */
+  --font-size-display: clamp(3rem, 8vw, 4.5rem);
+  --font-size-h1: clamp(2.5rem, 6vw, 3.5rem);
+  --font-size-h2: clamp(2rem, 5vw, 2.75rem);
+  --font-size-h3: clamp(1.5rem, 4vw, 2rem);
+  --font-size-large: clamp(1.125rem, 2.5vw, 1.25rem);
+  
+  /* Premium Transitions - Grafit-inspired timing */
+  --transition-premium: cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-gentle: 0.65s var(--transition-premium);
+  --transition-quick: 0.35s var(--transition-premium);
+  --transition-micro: 0.2s var(--transition-premium);
+}
+
+/* ===== ENHANCED LAYOUT SYSTEM ===== */
+
+/* Asymmetric Grid Container */
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.asymmetric-grid.reverse {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+
+/* Premium Section Styling */
+.section-premium {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-gradient-section);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+/* ===== ENHANCED HERO SECTION ===== */
+.hero-premium {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--bg-gradient-hero);
+}
+
+.hero-content-premium {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+}
+
+.hero-title-premium {
+  font-size: var(--font-size-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-xl);
+  background: linear-gradient(135deg, var(--text-dark) 0%, var(--brand-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-description-premium {
+  font-size: var(--font-size-large);
+  line-height: 1.7;
+  color: var(--text-medium);
+  margin-bottom: var(--space-2xl);
+  max-width: 600px;
+}
+
+/* ===== PREMIUM CARDS ===== */
+.card-premium {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-large);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-card-premium);
+  transition: all var(--transition-gentle);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent-gradient-blue);
+  transform: scaleX(0);
+  transition: transform var(--transition-gentle);
+  transform-origin: left;
+}
+
+.card-premium:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-premium-hover);
+}
+
+.card-premium:hover::before {
+  transform: scaleX(1);
+}
+
+/* ===== ENHANCED BUTTONS ===== */
+.btn-premium {
+  position: relative;
+  padding: 1.25rem 2.5rem;
+  border-radius: var(--radius-soft);
+  font-weight: 600;
+  font-size: 1.125rem;
+  background: var(--accent-gradient-primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-quick);
+  box-shadow: var(--shadow-premium-orange);
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-gentle);
+}
+
+.btn-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-premium-orange-hover);
+}
+
+.btn-premium:hover::before {
+  left: 100%;
+}
+
+/* ===== MICRO-INTERACTIONS ===== */
+
+/* Pulse Animation for Icons */
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.icon-pulse {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Fade-in on Scroll Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  animation: fadeInUp 0.8s var(--transition-premium) forwards;
+}
+
+/* Stagger animation delays */
+.animate-on-scroll:nth-child(1) { animation-delay: 0.1s; }
+.animate-on-scroll:nth-child(2) { animation-delay: 0.2s; }
+.animate-on-scroll:nth-child(3) { animation-delay: 0.3s; }
+.animate-on-scroll:nth-child(4) { animation-delay: 0.4s; }
+
+/* ===== ENHANCED STATS SECTION ===== */
+.stats-premium {
+  background: var(--bg-gradient-primary);
+  padding: var(--space-4xl) 0;
+  position: relative;
+}
+
+.stats-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-blue), transparent);
+}
+
+.stat-item-premium {
+  text-align: center;
+  padding: var(--space-xl);
+  position: relative;
+}
+
+.stat-number-premium {
+  font-size: var(--font-size-display);
+  font-weight: 800;
+  background: var(--accent-gradient-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: var(--space-sm);
+}
+
+.stat-label-premium {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.stat-description-premium {
+  color: var(--text-medium);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ===== ENHANCED TESTIMONIALS ===== */
+.testimonial-premium {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-large);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-card-premium);
+  position: relative;
+  margin: var(--space-lg);
+  border: 1px solid rgba(52, 130, 193, 0.1);
+}
+
+.testimonial-premium::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 30px;
+  font-size: 4rem;
+  color: var(--brand-blue);
+  font-family: Georgia, serif;
+  opacity: 0.3;
+}
+
+/* ===== SOPHISTICATED FORM STYLING ===== */
+.form-premium .form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-premium label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: var(--space-sm);
+  font-size: 1.1rem;
+}
+
+.form-premium input,
+.form-premium select,
+.form-premium textarea {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid rgba(52, 130, 193, 0.1);
+  border-radius: var(--radius-soft);
+  font-size: 1rem;
+  font-family: var(--font-primary);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-quick);
+}
+
+.form-premium input:focus,
+.form-premium select:focus,
+.form-premium textarea:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(52, 130, 193, 0.1);
+}
+
+/* ===== RESPONSIVE ENHANCEMENTS ===== */
+@media (max-width: 768px) {
+  .asymmetric-grid,
+  .asymmetric-grid.reverse {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+  
+  .hero-title-premium {
+    font-size: var(--font-size-h1);
+    text-align: center;
+  }
+  
+  .card-premium {
+    padding: var(--space-xl);
+  }
+  
+  .btn-premium {
+    width: 100%;
+    padding: 1rem 2rem;
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.gradient-text {
+  background: var(--accent-gradient-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-orange {
+  background: var(--accent-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.blur-background {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.premium-shadow {
+  box-shadow: var(--shadow-premium);
+}
+
+.premium-border {
+  border: 1px solid rgba(52, 130, 193, 0.15);
+  border-radius: var(--radius-large);
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s var(--transition-premium);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== PREMIUM ACCORDION ANIMATIONS ===== */
+/* Override existing accordion with Grafit Agency smooth opening */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 2.0s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  background: white;
+}
+
+.accordion-item.active .accordion-content {
+  max-height: 800px;
+  opacity: 1;
+  transition: all 2.0s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Enhanced accordion text animation - Pure emerging from lightness effect */
+.accordion-text {
+  transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+  opacity: 0;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(240, 238, 230, 1);
+  filter: blur(3px) brightness(2);
+}
+
+.accordion-item.active .accordion-text {
+  opacity: 1;
+  color: var(--text-medium);
+  text-shadow: none;
+  filter: blur(0px) brightness(1);
+}
+
+/* Premium accordion icon rotation */
+.accordion-icon {
+  transition: transform 2.0s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-item.active .accordion-icon {
+  transform: rotate(45deg);
+}
+
+/* Smooth accordion border animation */
+.accordion-item {
+  transition: all 2.0s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2px solid transparent;
+}
+
+.accordion-item.active {
+  border-color: rgba(52, 130, 193, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Premium accordion header animation */
+.accordion-header {
+  transition: all 2.0s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-item.active .accordion-header {
+  background: linear-gradient(135deg, rgba(52, 130, 193, 0.08) 0%, rgba(217, 119, 87, 0.08) 100%);
+}
+
+/* ===== PREMIUM FOOTER STYLING ===== */
+.footer {
+  background-color: #1e3a5f !important;
+  color: white !important;
+}
+
+.footer-logo .logo {
+  filter: none !important;
+  height: 60px;
+  margin-bottom: var(--space-md);
+}
+
+.footer-contact h4,
+.footer-hours h4 {
+  color: white !important;
+}
+
+.footer-contact p,
+.footer-hours p,
+.footer-logo p {
+  color: white !important;
+  opacity: 0.9;
+}
+
+.footer-links a {
+  color: white !important;
+  opacity: 0.8;
+}
+
+.footer-links a:hover {
+  opacity: 1 !important;
+}
+
+.footer-bottom p {
+  color: white !important;
+  opacity: 0.8;
+}
+
+/* ===== CONTACT SECTION - ALL TEXT WHITE ===== */
+.contact-info h2,
+.contact-info h3,
+.contact-info h4,
+.contact-info p,
+.contact-lead,
+.contact-text h4,
+.contact-text p,
+.urgent-contact h3,
+.urgent-contact p {
+  color: white !important;
+}
+
+.contact-item h4,
+.contact-item p {
+  color: white !important;
+}
+
+.urgent-contact * {
+  color: white !important;
+}
+
+/* Contact section icons */
+.contact-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transition: all var(--transition-quick);
+  filter: brightness(1.2);
+}
+
+/* ===== CONTACT FORM ENHANCEMENTS ===== */
+/* Form notifications */
+.form-notification {
+  margin-bottom: 2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out;
+}
+
+.form-notification.success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.form-notification.error {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.notification-content {
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.notification-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.notification-message {
+  flex: 1;
+  font-weight: 500;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.notification-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Form error states */
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.error-message {
+  margin-top: 0.5rem;
+  color: #ef4444;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Loading state for submit button */
+.form-submit.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+  position: relative;
+}
+
+.form-submit.loading::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* ===== PROFESSIONAL SVG ICON SYSTEM ===== */
+.service-icon img,
+.feature-icon img,
+.highlight-feature-icon img,
+.value-icon img,
+.accordion-content-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  transition: all var(--transition-quick);
+  /* SVG optimization */
+  image-rendering: optimizeQuality;
+  image-rendering: -webkit-optimize-contrast;
+  /* Ensure crisp SVG rendering */
+  shape-rendering: geometricPrecision;
+  /* Force browser refresh and smooth rendering */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Service icons - larger for service cards */
+.service-icon img {
+  width: 56px;
+  height: 56px;
+}
+
+/* Accordion content icons */
+.accordion-content-icon img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Icon hover effects */
+.service-icon:hover img,
+.feature-icon:hover img,
+.highlight-feature-icon:hover img,
+.value-icon:hover img {
+  transform: scale(1.1);
+}
+
+/* Icon pulse animation compatibility */
+.icon-pulse img {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Responsive icon sizing */
+@media (max-width: 768px) {
+  .service-icon img {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .feature-icon img,
+  .highlight-feature-icon img,
+  .value-icon img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-icon img {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .feature-icon img,
+  .highlight-feature-icon img,
+  .value-icon img {
+    width: 32px;
+    height: 32px;
+  }
+}
