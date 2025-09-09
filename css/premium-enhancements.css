@@ -535,6 +535,68 @@
   filter: brightness(1.2);
 }
 
+/* ===== MOBILE VIDEO FIXES ===== */
+/* Keep video visible on mobile - we'll handle playback with JavaScript */
+
+/* Force hide video controls on all devices */
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+video::-webkit-media-controls-panel {
+  display: none !important;
+}
+
+video::-webkit-media-controls-play-button {
+  display: none !important;
+}
+
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+
+/* Fix navigation menu z-index */
+.navbar {
+  z-index: 9999 !important;
+}
+
+.nav-menu {
+  z-index: 9999 !important;
+}
+
+.hamburger {
+  z-index: 10000 !important;
+}
+
+/* Fix nav-cta button alignment - SIMPLE VERSION */
+@media (max-width: 768px) {
+  .nav-menu {
+    text-align: center;
+  }
+  
+  .nav-menu li {
+    text-align: center;
+  }
+  
+  .nav-cta {
+    display: inline-block;
+    margin: 0 !important;
+    text-align: center;
+  }
+}
+
+/* Desktop nav-cta alignment */
+@media (min-width: 769px) {
+  .nav-menu {
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .nav-cta {
+    margin-left: auto;
+  }
+}
+
 /* ===== CONTACT FORM ENHANCEMENTS ===== */
 /* Form notifications */
 .form-notification {

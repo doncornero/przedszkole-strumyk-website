@@ -105,7 +105,7 @@ body {
   font-family: var(--font-primary);
   line-height: 1.6;
   color: var(--text-dark);
-  background-color: var(--bg-primary);
+  /* background-color: var(--bg-primary); */ /* Temporarily removed to test video */
   overflow-x: hidden;
 }
 
@@ -355,9 +355,9 @@ p {
   width: 100%;
   height: 100%;
   z-index: 0;
-  background: var(--bg-primary);
+  /* background: var(--bg-primary); */ /* Temporarily removed to test video */
   /* Enhanced gradient fallback */
-  background: linear-gradient(135deg, var(--bg-primary) 0%, #E8E6D8 100%);
+  /* background: linear-gradient(135deg, var(--bg-primary) 0%, #E8E6D8 100%); */ /* Also removed for video test */
 }
 
 /* Hero Slideshow */
